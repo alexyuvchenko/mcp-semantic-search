@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Index all .md files into ChromaDB for semantic search."""
 
+import argparse
 import hashlib
 import os
 
@@ -68,7 +69,9 @@ def split_into_chunks(
     return chunks
 
 
-def index() -> None:
+def index(root_dir: str | None = None) -> None:
+    target = os.path.abspath(root_dir) if root_dir else ROOT_DIR
+    print(f"Indexing folder: {target}")
     print(f"Loading model {MODEL_NAME}...")
     model = SentenceTransformer(MODEL_NAME)
 
@@ -82,12 +85,12 @@ def index() -> None:
         metadata={"hnsw:space": "cosine"},
     )
 
-    md_files = find_md_files(ROOT_DIR)
+    md_files = find_md_files(target)
     print(f"Found {len(md_files)} .md files")
 
     all_chunks: list[dict] = []
     for filepath in md_files:
-        rel_path = os.path.relpath(filepath, ROOT_DIR)
+        rel_path = os.path.relpath(filepath, target)
         try:
             with open(filepath, "r", encoding="utf-8") as f:
                 text = f.read()
@@ -117,4 +120,14 @@ def index() -> None:
 
 
 if __name__ == "__main__":
-    index()
+    parser = argparse.ArgumentParser(
+        description="Index .md files into ChromaDB for semantic search."
+    )
+    parser.add_argument(
+        "folder",
+        nargs="?",
+        default=None,
+        help="Root folder to walk for .md files (default: project root).",
+    )
+    args = parser.parse_args()
+    index(root_dir=args.folder)

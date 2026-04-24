@@ -54,10 +54,14 @@ This registers the `mcp_semantic_search` package so `python -m mcp_semantic_sear
 
 ### 3. Index your Markdown files
 
-The indexer walks the entire project root (skipping `.git`, `.venv`, `chroma_db`, `node_modules`, etc.) and indexes every `.md` file it finds.
+The indexer walks the target folder (skipping `.git`, `.venv`, `chroma_db`, `node_modules`, etc.) and indexes every `.md` file it finds.
 
 ```bash
+# index the project root (default)
 python -m mcp_semantic_search.index
+
+# index a specific folder
+python -m mcp_semantic_search.index /path/to/your/docs
 ```
 
 ### 4. Register the MCP server
@@ -98,7 +102,7 @@ Then add this config to your MCP client (for example merge into `~/.cursor/mcp.j
 | Tool | Description |
 |---|---|
 | `semantic_search(query, n_results)` | Search the knowledge base by meaning |
-| `reindex()` | Re-crawl and re-index all `.md` files using the same interpreter as the server |
+| `reindex(folder)` | Re-crawl and re-index `.md` files; `folder` is optional (defaults to project root) |
 
 ## Configuration
 

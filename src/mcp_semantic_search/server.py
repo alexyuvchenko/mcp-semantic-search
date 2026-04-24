@@ -95,10 +95,18 @@ def semantic_search(query: str, n_results: int = 5) -> str:
 
 
 @mcp.tool()
-def reindex() -> str:
-    """Reindex all files. Run after significant changes."""
+def reindex(folder: str = "") -> str:
+    """Reindex all .md files. Run after significant changes.
+
+    Args:
+        folder: Optional path to the root folder to index.
+                Defaults to the project root when left empty.
+    """
+    cmd = [sys.executable, "-m", "mcp_semantic_search.index"]
+    if folder:
+        cmd.append(folder)
     result = subprocess.run(
-        [sys.executable, "-m", "mcp_semantic_search.index"],
+        cmd,
         capture_output=True,
         text=True,
     )

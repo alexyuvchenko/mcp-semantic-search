@@ -6,6 +6,7 @@ __pycache__/
 *.so
 *.egg
 *.egg-info/
+src/*.egg-info/
 dist/
 build/
 .eggs/
