@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "project-search": {
+      "command": "/path/to/project/.venv/bin/python3",
+      "args": ["-m", "mcp_semantic_search.server"]
+    }
+  }
+}
